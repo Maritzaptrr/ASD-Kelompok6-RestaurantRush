@@ -34,8 +34,9 @@ public class GameManager {
     // Urutan array dijaga berdasarkan Arrival Time agar processArrivals() bekerja benar.
     private static final String[] SCHEDULE_IDS =
             {"0050", "0020", "0080", "0035", "0065", "0090", "0005", "0010"};
-    private static final String[] SCHEDULE_MENUS =
-            {"Steak", "Fried Rice", "Pasta", "Steak", "Fried Rice", "Fried Rice", "Pasta", "Fried Rice"};
+   private static final String[] SCHEDULE_MENUS =
+        {"Steak", "Fried Rice", "Pasta", "Chicken Soup",
+         "Fried Rice", "Fried Rice", "Pasta", "Fried Rice"};
     private static final int[] SCHEDULE_ARRIVALS = {0, 0, 2, 12, 18, 26, 26, 50};
     // Preparation Time: deadline dikurangi arrival time.
     private static final int[] SCHEDULE_PREP = {30, 31, 13, 42, 37, 10, 17, 10};

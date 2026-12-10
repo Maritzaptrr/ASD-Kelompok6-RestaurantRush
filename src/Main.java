@@ -7,6 +7,8 @@ import java.util.Set;
 public class Main {
     private static final Scanner SC = new Scanner(System.in);
     private static final String LINE = "==============================================================";
+    private static boolean closingNoticeShown = false;
+private static final int LAST_ORDER_TIME = 57;
 
     public static void main(String[] args) {
         boolean running = true;
@@ -39,6 +41,7 @@ public class Main {
     /** Alur permainan tetap mengikuti logic RestaurantRush_v3. */
     private static void playShift() {
         GameManager gm = new GameManager();
+        closingNoticeShown = false;
         System.out.println("\nShift dimulai. Anda bertugas sebagai Head Chef selama "
                 + GameManager.SHIFT_DURATION + " menit.");
         boolean quit = false;
@@ -47,6 +50,7 @@ public class Main {
         while (!quit) {
             gm.processArrivals();
             announceArrivals(gm);
+            announceClosingIfNeeded(gm);
 
             if (gm.isTimeUp()) {
                 break;
@@ -170,6 +174,7 @@ public class Main {
             }
 
             announceArrivals(gm);
+            announceClosingIfNeeded(gm);
 
             if (gm.isTimeUp()) {
                 System.out.println("\nBatas shift " + GameManager.SHIFT_DURATION
@@ -273,6 +278,24 @@ public class Main {
                     order.getDeadline(), order.getCookingDuration());
         }
     }
+
+    private static void announceClosingIfNeeded(GameManager gm) {
+    if (gm.getGameTime() >= LAST_ORDER_TIME
+            && !closingNoticeShown) {
+
+        System.out.println();
+        System.out.println("==============================================================");
+        System.out.println("                 RESTAURANT CLOSING NOTICE");
+        System.out.println("==============================================================");
+        System.out.println("Waktu operasional restoran hampir berakhir!");
+        System.out.println("Restoran tidak lagi menerima pesanan baru.");
+        System.out.println("Segera selesaikan pesanan yang masih tersisa.");
+        System.out.println("Restoran akan tutup pada menit ke-60.");
+        System.out.println("==============================================================");
+
+        closingNoticeShown = true;
+    }
+}
 
     private static void showFinalResult(GameManager gm) {
         printTitle();
